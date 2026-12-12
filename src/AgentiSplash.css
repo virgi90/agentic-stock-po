@@ -1,0 +1,153 @@
+/* Layar pembuka AgentiStock */
+.sp-root {
+  --sp-dur: 2800ms; /* harus sama dengan DURATION di AgentiSplash.jsx */
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 42%, #faf3e7 0%, #f1e6d4 60%, #e9dac3 100%);
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+}
+
+.sp-root.is-leaving {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sp-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  padding: 24px;
+}
+
+.sp-lockup {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.sp-logo {
+  flex: none;
+  filter: drop-shadow(0 14px 22px rgba(58, 34, 26, 0.28));
+  animation: sp-pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+
+/* panah berputar mengelilingi biji kopi */
+.sp-orbit {
+  animation: sp-spin 2.4s cubic-bezier(0.55, 0.1, 0.45, 0.9) infinite;
+}
+
+.sp-text {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+.sp-name {
+  position: relative;
+  padding-bottom: 8px;
+  font-size: clamp(34px, 6vw, 48px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #3a221a;
+  animation: sp-rise 0.7s 0.25s ease-out both;
+}
+
+.sp-name em {
+  font-style: italic;
+  color: #b27a52;
+}
+
+/* garis kecil di bawah "Agenti" */
+.sp-name::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  bottom: 0;
+  width: 62px;
+  height: 2px;
+  background: #b27a52;
+  transform-origin: left;
+  animation: sp-line 0.6s 0.8s ease-out both;
+}
+
+.sp-tag {
+  margin-top: 8px;
+  font-family: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(12px, 2.4vw, 15px);
+  letter-spacing: 0.17em;
+  color: #8b6a52;
+  animation: sp-rise 0.7s 0.55s ease-out both;
+}
+
+/* batang loading */
+.sp-progress {
+  width: 200px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(139, 90, 55, 0.18);
+  animation: sp-fade 0.5s 0.9s ease-out both;
+}
+
+.sp-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #8b5a37;
+  transform-origin: left;
+  animation: sp-fill calc(var(--sp-dur) - 900ms) 0.9s cubic-bezier(0.4, 0.1, 0.3, 1) both;
+}
+
+@keyframes sp-pop {
+  from { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes sp-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sp-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes sp-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes sp-fill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes sp-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 480px) {
+  .sp-lockup {
+    flex-direction: column;
+    text-align: center;
+  }
+  .sp-name::after {
+    left: 50%;
+    margin-left: -31px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-orbit,
+  .sp-logo,
+  .sp-name,
+  .sp-tag {
+    animation: none;
+  }
+}

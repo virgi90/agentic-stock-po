@@ -1,0 +1,116 @@
+/* Ilustrasi hero AgentiStock: semua animasi murni CSS */
+.ags-hero {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  overflow: visible;
+}
+
+.ags-serif {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+}
+
+/* semua bagian yang beranimasi */
+.ags-cup,
+.ags-bag,
+.ags-box,
+.ags-bean,
+.ags-shadow,
+.ags-steam path,
+.ags-arrow,
+.ags-logo-bean {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* cangkir melayang pelan */
+.ags-cup {
+  animation: ags-float 4s ease-in-out infinite;
+}
+
+/* bayangan mengecil saat cangkir naik */
+.ags-shadow {
+  animation: ags-shadow 4s ease-in-out infinite;
+}
+
+/* kantong dan kotak melayang bergantian */
+.ags-bag {
+  animation: ags-float-sm 4.6s ease-in-out -1.2s infinite;
+}
+
+.ags-box {
+  animation: ags-float-sm 5.2s ease-in-out -2.4s infinite;
+}
+
+/* biji kopi mengambang sambil berputar sedikit */
+.ags-bean-1 {
+  animation: ags-bean 3.6s ease-in-out infinite;
+}
+
+.ags-bean-2 {
+  animation: ags-bean 4.2s ease-in-out -1.5s infinite reverse;
+}
+
+/* uap naik dan memudar */
+.ags-steam path {
+  animation: ags-steam 3.2s ease-in-out infinite;
+}
+
+.ags-steam-2 {
+  animation-delay: -1.4s !important;
+}
+
+/* panah di logo berputar mengelilingi biji */
+.ags-arrow {
+  transform-origin: 0 0;
+  transform-box: view-box;
+  animation: ags-spin 6s linear infinite;
+}
+
+.ags-logo-bean {
+  animation: ags-pulse 3s ease-in-out infinite;
+}
+
+@keyframes ags-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+@keyframes ags-float-sm {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+
+@keyframes ags-shadow {
+  0%, 100% { transform: scaleX(1);    opacity: 1; }
+  50%      { transform: scaleX(0.86); opacity: 0.65; }
+}
+
+@keyframes ags-bean {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50%      { transform: translate(3px, -9px) rotate(14deg); }
+}
+
+@keyframes ags-steam {
+  0%   { transform: translateY(10px); opacity: 0; }
+  35%  { opacity: 0.9; }
+  100% { transform: translateY(-16px); opacity: 0; }
+}
+
+@keyframes ags-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ags-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ags-cup, .ags-bag, .ags-box, .ags-bean, .ags-shadow,
+  .ags-steam path, .ags-arrow, .ags-logo-bean {
+    animation: none;
+  }
+}

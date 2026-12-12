@@ -1,0 +1,284 @@
+/* Panel pengeluaran bulan ini (memakai variabel warna dari App.css) */
+.spend-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.spend-main {
+  min-width: 0;
+}
+
+/* angka utama */
+.spend-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+.spend-amount {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.spend-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--surface-soft);
+  border-radius: 999px;
+}
+
+.spend-delta.is-up {
+  color: var(--warn);
+  background: var(--warn-tint);
+}
+
+.spend-delta.is-down {
+  color: var(--good);
+  background: var(--good-tint);
+}
+
+.spend-sub {
+  margin: 8px 0 14px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* grafik */
+.spend-chart {
+  position: relative;
+  width: 100%;
+}
+
+.spend-chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.spend-chart .spend-gridline {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.spend-chart .spend-axis {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.spend-chart .spend-tick {
+  font-size: 11.5px;
+  fill: var(--ink-soft);
+  font-family: var(--font-body);
+}
+
+.spend-chart .spend-tick.is-today {
+  font-weight: 800;
+  fill: var(--ink);
+}
+
+.spend-chart .spend-peak {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--ink);
+  font-family: var(--font-body);
+}
+
+.spend-chart .spend-bar {
+  fill: var(--brand);
+  transition: fill 0.15s ease;
+}
+
+.spend-chart .spend-bar.is-hover {
+  fill: var(--brand-hover);
+}
+
+.spend-chart rect:focus-visible {
+  outline: none;
+  stroke: var(--brand);
+  stroke-width: 2;
+}
+
+.spend-tip {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  gap: 2px;
+  min-width: 150px;
+  max-width: 240px;
+  padding: 10px 13px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  background: #fffdf9;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: 0 14px 28px -14px rgba(60, 43, 33, 0.5);
+  transform: translate(-50%, calc(-100% - 12px));
+  pointer-events: none;
+}
+
+.spend-tip strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.spend-tip-date {
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.spend-tip-sub {
+  color: var(--ink-faint);
+}
+
+/* peringkat */
+.spend-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.spend-side-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.spend-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.spend-switch .chip {
+  padding: 5px 13px;
+  font-size: 12.5px;
+}
+
+.spend-rank {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spend-rank-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.spend-rank-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.spend-rank-top strong {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.spend-rank-track {
+  height: 10px;
+  background: var(--brand-tint);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.spend-rank-track span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  border-radius: 999px;
+  transform-origin: left;
+  animation: spend-grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.spend-rank li.is-other .spend-rank-track span {
+  background: var(--line-strong);
+}
+
+.spend-empty-small {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-faint);
+}
+
+@keyframes spend-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* tabel cadangan */
+.spend-details {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.spend-details summary {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brand-hover);
+  cursor: pointer;
+}
+
+.spend-details .table-wrap {
+  margin-top: 14px;
+}
+
+.spend-details tfoot td {
+  border-top: 1px solid var(--line-strong);
+  border-bottom: none;
+  background: var(--surface-soft);
+}
+
+@media (max-width: 960px) {
+  .spend-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .spend-amount {
+    font-size: 38px;
+  }
+
+  .spend-side-head {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spend-rank-track span {
+    animation: none;
+  }
+}
